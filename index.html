@@ -18,7 +18,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="dns-prefetch" href="https://api.kucoin.com">
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <link rel="dns-prefetch" href="https://assets.coincap.io">
-<script>(function(){var d=document.documentElement;try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("ac-on");setTimeout(function(){if(!window.__acReady)d.classList.remove("ac-on")},4000)}}catch(e){}})()</script>
+
 <link rel="preconnect" href="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev" crossorigin>
 <title>VersusTrade | Mr Reliable for Crypto &amp; Gift Card Exchange</title>
 <meta name="description" content="Mr Reliable – VersusTrade helps you buy and sell Bitcoin, USDT and other cryptocurrencies, exchange gift cards and access reliable payment services in Nigeria.">
@@ -2607,34 +2607,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 // data-ac="mount" groups play on load instead. Skipped entirely when the visitor prefers reduced motion.
 (function () {
   var root = document.documentElement;
-  if (!root.classList.contains('ac-on')) return;
-  if (!('IntersectionObserver' in window) || !Element.prototype.animate) { root.classList.remove('ac-on'); return; }
-  window.__acReady = true;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var groups = document.querySelectorAll('[data-ac]');
+  if (reduce || !groups.length) return;
+
+  // Enable the hidden-before-reveal state only after the animation runtime is ready.
+  // This avoids the previous 4-second bootstrap timeout disabling reveals on slower loads.
+  if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
   var DISTANCE = 100, DURATION = 800, STAGGER = 80, THRESHOLD = 0.1;
-  var EASE = 'cubic-bezier(0.215, 0.61, 0.355, 1)'; // power3.out
+  var EASE = 'cubic-bezier(0.215, 0.61, 0.355, 1)'; // GSAP power3.out equivalent
+  var started = false;
+
   function reveal(el, skip) {
     var base = parseInt(el.getAttribute('data-ac-delay'), 10) || 0, n = 0;
     [].forEach.call(el.children, function (c) {
       var shown = c.getClientRects().length > 0;
-      c.setAttribute('data-ac-in', ''); // un-hide (children that are display:none right now, e.g. the dark-mode shield, are un-hidden too)
+      c.setAttribute('data-ac-in', '');
       if (skip || !shown) return;
       c.animate(
-        [{ transform: 'translate3d(0,' + DISTANCE + 'px,0)', opacity: 0 }, { transform: 'translate3d(0,0,0)', opacity: 1 }],
+        [
+          { transform: 'translate3d(0,' + DISTANCE + 'px,0)', opacity: 0 },
+          { transform: 'translate3d(0,0,0)', opacity: 1 }
+        ],
         { duration: DURATION, delay: base + n++ * STAGGER, easing: EASE, fill: 'backwards' }
       );
     });
   }
+
+  // Set the class only after the observer and animation functions are confirmed available.
+  root.classList.add('ac-on');
+  window.__acReady = true;
+  started = true;
+
   var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var line = e.rootBounds ? e.rootBounds.bottom : window.innerHeight * (1 - THRESHOLD);
-      if (!e.isIntersecting && !(e.boundingClientRect.top < line)) return; // still below the trigger line
-      io.unobserve(e.target);
-      reveal(e.target, e.boundingClientRect.bottom < 0); // already scrolled past (page restored mid-way): just show it
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      reveal(entry.target, entry.boundingClientRect.bottom < 0);
     });
   }, { rootMargin: '0px 0px -' + THRESHOLD * 100 + '% 0px', threshold: 0 });
-  [].forEach.call(document.querySelectorAll('[data-ac]'), function (el) {
-    if (el.getAttribute('data-ac') === 'mount') requestAnimationFrame(function () { reveal(el, false); });
-    else io.observe(el);
+
+  [].forEach.call(groups, function (el) {
+    if (el.getAttribute('data-ac') === 'mount') {
+      requestAnimationFrame(function () { reveal(el, false); });
+    } else {
+      io.observe(el);
+    }
   });
 })();
 </script>
