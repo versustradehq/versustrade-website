@@ -1130,17 +1130,29 @@ section.rt-how-sec .rt-how h2,section.rt-how-sec .rt-how p{text-align:center}
 .nc.nc-hot b{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.nc b{animation:none}}
 </style>
+<link rel="preconnect" href="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev">
+<link rel="preload" as="video" href="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/b_Animate_only_the_exi%20(1).mp4" type="video/mp4" fetchpriority="high">
 <style id="shield-video">
 /* the video's background renders as about #f1f1f1, a little darker than the card (#f6f4f2).
    Brightening it to pure white and multiplying makes it vanish into the card exactly. */
 .trust .wrap{isolation:isolate}
-.shield-vid{display:block;margin:0 auto 8px;width:min(100%,460px);height:auto;max-height:460px;object-fit:contain;background:transparent;pointer-events:none;filter:brightness(1.075);mix-blend-mode:multiply}
+.shield-vid{display:block;margin:0 auto 8px;width:min(100%,580px);height:auto;max-height:580px;object-fit:contain;background:transparent;pointer-events:none;filter:brightness(1.075);mix-blend-mode:multiply}
 :root:not([data-theme="dark"]) .trust .wrap{background:#f6f4f2}
+@media(max-width:600px){.shield-vid{width:calc(100% + 40px);max-width:none;margin:0 -20px 8px;max-height:none}}
 /* dark mode: flip the light video, then let only brighter pixels through so its background melts into the card */
 :root[data-theme="dark"] .shield-vid{filter:invert(1) hue-rotate(180deg);mix-blend-mode:lighten}
 @media(prefers-color-scheme:dark){
  :root:not([data-theme="light"]):not([data-theme="dark"]) .trust .wrap{background:var(--al-card)}
  :root:not([data-theme="light"]) .shield-vid{filter:invert(1) hue-rotate(180deg);mix-blend-mode:lighten}
+}
+</style>
+<style id="gift-carousel">
+@media(max-width:800px){
+ .nc-grid{display:flex;gap:12px;width:100vw;margin-inline:calc(50% - 50vw);padding:6px calc(50vw - min(33vw,150px)) 14px;box-sizing:border-box;
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.22) 0,#000 16%,#000 84%,rgba(0,0,0,.22) 100%);mask-image:linear-gradient(to right,rgba(0,0,0,.22) 0,#000 16%,#000 84%,rgba(0,0,0,.22) 100%)}
+ .nc-grid::-webkit-scrollbar{display:none}
+ .nc,.nc:nth-child(even),.nc:last-child{flex:0 0 min(66vw,300px);width:auto;margin-top:0;grid-column:auto;justify-self:auto;scroll-snap-align:center;scroll-snap-stop:always}
 }
 </style>
 </head>
@@ -5929,12 +5941,44 @@ document.querySelectorAll('.hero,#tmTrade').forEach(function(el){
 <script id="shield-video-js">
 (function(){
   var v=document.querySelector('.shield-vid');if(!v)return;
+  v.preload='auto';try{v.load()}catch(e){}
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches,done=false;
   function play(){if(done)return;done=true;var p=v.play();if(p&&p.catch)p.catch(function(){done=false})}
   if(still){v.addEventListener('loadedmetadata',function(){try{v.currentTime=Math.max(0,v.duration-.05)}catch(e){}});return}
   if(window.IntersectionObserver){
     var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){play();io.disconnect()}},{threshold:.4});io.observe(v);
   }else play();
+})();
+</script>
+<script id="gift-loop-js">
+(function(){
+  var g=document.querySelector('.nc-grid');if(!g)return;
+  var mq=matchMedia('(max-width:800px)'),orig=[].slice.call(g.children),clones=[],raf=0,busy=false;
+  function pad(){return parseFloat(getComputedStyle(g).paddingLeft)||0}
+  function set(){return orig.length?(orig[orig.length-1].offsetLeft+orig[orig.length-1].offsetWidth+parseFloat(getComputedStyle(g).columnGap||12))-orig[0].offsetLeft:0}
+  function home(){return orig[0].offsetLeft-pad()}
+  function jump(d){busy=true;g.style.scrollSnapType='none';g.scrollLeft+=d;requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.scrollSnapType='';busy=false})})}
+  function check(){
+    raf=0;if(busy)return;var w=set(),h=home(),x=g.scrollLeft;
+    if(x<h-w/2)jump(w);else if(x>h+w/2)jump(-w);
+  }
+  function onScroll(){if(!raf)raf=requestAnimationFrame(check)}
+  function clone(){return orig.map(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;c.setAttribute('data-clone','');clones.push(c);return c})}
+  function build(){
+    if(clones.length)return;
+    var before=clone(),after=clone();
+    before.forEach(function(c){g.insertBefore(c,orig[0])});after.forEach(function(c){g.appendChild(c)});
+    g.style.scrollSnapType='none';g.scrollLeft=home();requestAnimationFrame(function(){g.style.scrollSnapType=''});
+    g.addEventListener('scroll',onScroll,{passive:true});
+  }
+  function destroy(){
+    if(!clones.length)return;
+    g.removeEventListener('scroll',onScroll);clones.forEach(function(c){c.remove()});clones=[];g.scrollLeft=0;
+  }
+  function apply(){mq.matches?build():destroy()}
+  apply();
+  (mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply));
+  addEventListener('resize',function(){if(clones.length){g.style.scrollSnapType='none';g.scrollLeft=home()+(g.scrollLeft-home())%Math.max(1,set());requestAnimationFrame(function(){g.style.scrollSnapType=''})}});
 })();
 </script>
 </body>
