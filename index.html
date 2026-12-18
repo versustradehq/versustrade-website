@@ -981,6 +981,168 @@ button *, a *, [role="button"] *, [role="tab"] *, [role="menuitem"] * { -webkit-
 @media (prefers-reduced-motion:reduce){#rates .rc{transform:none}}
 @media (max-width:640px){#rates .rc-body{padding:22px 18px}#rates .rt-col{padding:0 14px}}
 </style>
+<style id="arclight">
+/* Arclight look, only for the sections from Buy & Sell Crypto down. */
+:root{--al-card:#F6F5F3;--al-edge:#E9E6E2}
+:root[data-theme="dark"]{--al-card:#1A1A1A;--al-edge:#2A2A2A}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--al-card:#1A1A1A;--al-edge:#2A2A2A}}
+main>section{--box-radius:24px;padding-top:88px;padding-bottom:0}
+main>section.tm h2.tm-h{margin-bottom:18px}
+main>section .al-h{text-align:center}
+main>section .al-h{margin:0 0 28px}
+main>section .btn,main>section .tm-go{border-radius:999px;box-shadow:none}
+main>section .tm-card{border:1px solid var(--al-edge)}
+main>section.tm .tm-grid>div:first-child .tm-card{background:#141414!important;color:#fff}
+main>section.tm .tm-grid>div+div .tm-card{background:var(--al-card)!important}
+main>section.gc{padding-top:88px!important}
+main>section.gc .wrap,main>section.trust .wrap,main>section.side .card{background:var(--al-card);border:1px solid var(--al-edge);border-radius:24px;padding:48px 24px}
+main>section.side .card,main>section.side .card p,main>section.side .card h3{color:var(--text)!important}
+main>section.side .support-glass-btn{background:#141414!important;color:#fff!important;border:1px solid #333}
+main>section .video{border-radius:24px;max-width:960px;margin-inline:auto}
+main>section:last-child{padding-bottom:88px}
+main #stats .stats-grid{background:#141414!important}
+:root{--box-dark:#141414}
+main>section.tm .tm-sheet{background:#141414!important}
+main>section.gc .wrap{background:none;border:0;padding:0}
+.nc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.nc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:250px;padding:68px 16px 16px;border-radius:24px;background:#141414;color:#fff;text-decoration:none}
+.nc:nth-child(even){margin-top:32px}
+.nc img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:14px}
+/* the notch: a page-coloured bite in the top right corner, with the arrow sitting in it */
+.nc .nc-go,main .side .card>.nc-go{position:absolute;top:0;right:0;width:58px;height:58px;display:grid;place-items:center;background:var(--bg);border-radius:0 0 0 24px}
+.nc .nc-go::before,.nc .nc-go::after,main .side .card>.nc-go::before,main .side .card>.nc-go::after{content:"";position:absolute;width:20px;height:20px;background:radial-gradient(circle at 0 100%,transparent 20px,var(--bg) 20.5px)}
+.nc .nc-go::before,main .side .card>.nc-go::before{top:0;right:100%}
+.nc .nc-go::after,main .side .card>.nc-go::after{top:100%;right:0}
+.nc-go svg{box-sizing:content-box;padding:13px;border-radius:50%;background:#141414;color:#fff;position:relative;z-index:1}
+.nc:hover .nc-go svg,.nc-go:hover svg{background:var(--red)}
+main>section.side .card{position:relative;border:0!important}
+@media(max-width:800px){.nc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nc{min-height:200px}.nc:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}main>section.side .card{padding-top:72px}}
+</style>
+<style id="hero-bricks">
+.hero{position:relative;isolation:isolate}
+.hero{margin:8px 12px 24px;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,var(--soft) 30%,#ffd3bf 68%,#ffa183 100%)!important}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.22) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(to top,#000 25%,transparent 85%);mask-image:linear-gradient(to top,#000 25%,transparent 85%)}
+:root[data-theme="dark"] .hero::before{opacity:.18}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero::before{opacity:.18}}
+:root[data-theme="dark"] .hero{background:linear-gradient(180deg,var(--soft) 40%,color-mix(in srgb,var(--red) 34%,var(--soft)))!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:linear-gradient(180deg,var(--soft) 40%,color-mix(in srgb,var(--red) 34%,var(--soft)))!important}}
+#support .card{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,var(--soft) 35%,color-mix(in srgb,var(--red) 14%,var(--soft)) 62%,color-mix(in srgb,var(--red) 48%,#ffb59a) 100%)!important;padding:72px 24px!important}
+#support .card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.22) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(to top,#000 30%,transparent 80%);mask-image:linear-gradient(to top,#000 30%,transparent 80%)}
+main>section.side .card .support-glass-btn{background:rgba(255,255,255,.35)!important;color:#141414!important;border:1px solid rgba(255,255,255,.7)!important}
+main>section.side .card #supportChatBtn{background:#fff!important}
+:root[data-theme="dark"] #support .card{background:linear-gradient(180deg,var(--soft) 40%,color-mix(in srgb,var(--red) 34%,var(--soft)))!important}
+:root[data-theme="dark"] #support .card::before{opacity:.18}
+
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #support .card{background:linear-gradient(180deg,var(--soft) 40%,color-mix(in srgb,var(--red) 34%,var(--soft)))!important}
+:root:not([data-theme="light"]) #support .card::before{opacity:.18}
+}
+#support .card .support-glass-btn:not(#supportChatBtn) svg{filter:brightness(0)}
+:root[data-theme="dark"] #support .card .support-glass-btn:not(#supportChatBtn) svg{filter:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #support .card .support-glass-btn:not(#supportChatBtn) svg{filter:none}}
+.vtBricks{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+main>section.side .card .support-glass-btn.support-glass-btn,main>section.side .card #supportChatBtn{background:rgba(0, 0, 0, 0) linear-gradient(145deg, rgb(240, 56, 74), rgb(201, 18, 31)) repeat scroll 0% 0% / auto padding-box border-box!important;border:1px solid rgba(255, 255, 255, 0.25)!important;box-shadow:rgba(225, 29, 46, 0.55) 0px 12px 30px -8px, rgba(255, 255, 255, 0.4) 0px 1px 1px 0px inset!important;color:rgb(255, 255, 255)!important}
+#support .card .support-glass-btn.support-glass-btn svg{filter:brightness(0) invert(1)!important}
+</style>
+<style id="trade-glow">
+#tmTrade{position:relative;isolation:isolate;overflow:hidden;border:0!important;background:linear-gradient(180deg,#141414 55%,color-mix(in srgb,var(--red) 72%,#141414) 88%,#ff9a85 100%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 14px 34px -10px color-mix(in srgb,var(--red) 65%,transparent)}
+#tmTrade::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-34px;height:46%;z-index:-1;pointer-events:none;filter:blur(18px);
+background:radial-gradient(45% 34% at 22% 90%,#ffe3d6 0,transparent 100%),radial-gradient(40% 30% at 68% 92%,#fff0e8 0,transparent 100%),radial-gradient(60% 55% at 48% 100%,#ff8a70 0,transparent 100%),radial-gradient(50% 75% at 12% 100%,var(--red) 0,transparent 100%),radial-gradient(55% 80% at 86% 100%,var(--red) 0,transparent 100%),linear-gradient(to top,color-mix(in srgb,var(--red) 75%,transparent),transparent);
+animation:vtGlow 7s ease-in-out infinite alternate}
+@keyframes vtGlow{from{transform:translateX(-4%) scaleY(.92)}to{transform:translateX(4%) scaleY(1.06)}}
+@media(prefers-reduced-motion:reduce){#tmTrade::after{animation:none}}
+#tmTrade .tm-go:not(.sell){background:#fff;color:#141414;border-color:#fff}
+</style>
+<style id="grainient">
+.vtGrad{position:absolute;left:0;bottom:0;width:100%;height:64%;z-index:-2;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 35%,transparent);mask-image:linear-gradient(to top,#000 35%,transparent)}
+.hero.hasGrad.hasGrad,#support .card.hasGrad.hasGrad{background:var(--soft)!important}
+.hero>.vtGrad{-webkit-mask-image:linear-gradient(to top,#000,rgba(0,0,0,.4) 40%,transparent);mask-image:linear-gradient(to top,#000,rgba(0,0,0,.4) 40%,transparent)}
+#tmTrade.hasGrad.hasGrad{background:#141414!important}
+#tmTrade.hasGrad::after{display:none}
+/* light rim around the sphere itself; the sphere is 74% of the canvas */
+.hero .hero-globe::before{content:"";position:absolute;z-index:-1;left:50%;top:0;box-sizing:border-box;width:calc(74% + 15px);aspect-ratio:1;margin-top:calc(13% - 7.5px);transform:translateX(-50%);border-radius:50%;border:7.5px solid rgba(255,255,255,.4);box-shadow:0 0 0 1px rgba(255,255,255,.85),0 24px 60px -20px rgba(150,60,20,.35);pointer-events:none}
+:root[data-theme="dark"] .hero .hero-globe::before{border-color:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero .hero-globe::before{border-color:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(255,255,255,.16)}}
+#tmTrade>.vtGrad{opacity:.78}
+#support .card#support-none,#support .card{background:var(--al-card)!important}
+:root[data-theme="dark"] #support .card,:root:not([data-theme="light"]) #support .card{background:var(--al-card)!important}
+#support .card::before{display:none}
+</style>
+<style id="scroll-expand">
+.se-track{position:relative}
+.se-stage{position:sticky;top:var(--se-top,0px)}
+.se-on .stats-grid{position:relative;overflow:hidden;will-change:clip-path}
+.se-on .stat-col{will-change:opacity,transform}
+.se-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 6%;text-align:center;font-weight:700;line-height:1.05;letter-spacing:-.03em;color:#fff;font-size:clamp(28px,4.2vw,52px);white-space:nowrap;pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+@media(max-width:700px){.se-stage{position:static}.se-title{padding:0;font-size:30px}}
+.se-hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.55);pointer-events:none}
+</style>
+<style id="rates-move">
+@media(min-width:900px){
+ section.rt.rt-moved{display:none}
+ .tm-grid>div>.rt-box{margin-top:32px}
+}
+section.rt-how-sec .rt-how{max-width:640px;margin:0 auto;text-align:center}
+section.rt-how-sec .rt-how h2,section.rt-how-sec .rt-how p{text-align:center}
+</style>
+<style id="scroll-stack">
+.stk-inner{max-width:1152px;margin:0 auto;padding:0 var(--box-gutter,16px)}
+.stk-slot{position:sticky;top:calc(var(--stk-top,94px) + var(--i)*24px);z-index:calc(var(--i) + 1);margin-bottom:80px}
+.stk-card{position:relative;box-sizing:border-box;border-radius:28px;padding:40px 24px;background:var(--bg);color:var(--text);transform-origin:top center;will-change:transform;
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 8%,transparent),0 -12px 40px -16px rgba(0,0,0,.28),0 24px 48px -24px rgba(0,0,0,.35)}
+.stk-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:var(--dim,0);pointer-events:none}
+.stk-card .rt-how{max-width:640px;margin:0 auto;text-align:center}
+.stk-card .rt-how h2,.stk-card .rt-how p,.stk-card>h2{text-align:center}
+.stk-card .video{margin-top:24px}
+.stk-end{height:80px}
+@media(max-width:600px){.stk-card{padding:32px 16px}.stk-slot{margin-bottom:56px}}
+</style>
+<style id="stack-mosaic">
+.stk-card.has-mosaic{overflow:hidden}
+.stk-card.has-mosaic>.rt-how{position:relative;z-index:1}
+.stk-mosaic{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+</style>
+<style id="dark-band">
+/* dark grid background from the Overdesk section */
+.dark-band{margin:72px 0 0;border-radius:0;padding-bottom:88px;background-color:#1b1c20;
+ background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px),radial-gradient(120% 60% at 50% 0,rgba(255,255,255,.04),transparent 70%);
+ background-size:40px 40px,40px 40px,100% 100%}
+.dark-band>section{padding-top:88px;padding-bottom:0;--box-radius:24px}
+.dark-band>section:first-child{padding-top:72px}
+.dark-band>section.trust .wrap{background:var(--al-card);border:1px solid var(--al-edge);border-radius:24px;padding:48px 24px}
+.dark-band>section.trust h2{text-align:center}
+</style>
+<style id="gradual-blur">
+.gblur{position:fixed;left:0;right:0;bottom:0;height:6rem;z-index:80;pointer-events:none;--gb-reveal:1;--gb-tint:rgba(255,255,255,.6)}
+:root[data-theme="dark"] .gblur{--gb-tint:rgba(18,18,18,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .gblur{--gb-tint:rgba(18,18,18,.6)}}
+.gblur>div{position:absolute;inset:0}
+.gblur>.gb-wash{background:var(--gb-tint);opacity:var(--gb-reveal)}
+</style>
+<style id="metal-names">
+.nc b{display:block;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.05;padding-bottom:2px;
+ background:linear-gradient(105deg,#7d838c 0%,#f4f6f9 14%,#8a9099 27%,#555b64 40%,#dfe3e9 52%,#fff 58%,#7b818a 72%,#e9ecf1 86%,#7d838c 100%);
+ background-size:320% 100%;background-position:var(--mp,0%) 0;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+ filter:drop-shadow(0 1px 0 rgba(255,255,255,.18)) drop-shadow(0 6px 14px rgba(0,0,0,.45));
+ animation:ncMetal 7s ease-in-out infinite alternate}
+.nc:nth-child(2) b{animation-delay:-1.4s}.nc:nth-child(3) b{animation-delay:-2.8s}.nc:nth-child(4) b{animation-delay:-4.2s}.nc:nth-child(5) b{animation-delay:-5.6s}
+@keyframes ncMetal{from{background-position:0% 0}to{background-position:100% 0}}
+.nc.nc-hot b{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.nc b{animation:none}}
+</style>
+<style id="shield-video">
+/* the video's background renders as about #f1f1f1, a little darker than the card (#f6f4f2).
+   Brightening it to pure white and multiplying makes it vanish into the card exactly. */
+.trust .wrap{isolation:isolate}
+.shield-vid{display:block;margin:0 auto 8px;width:min(100%,460px);height:auto;max-height:460px;object-fit:contain;background:transparent;pointer-events:none;filter:brightness(1.075);mix-blend-mode:multiply}
+:root:not([data-theme="dark"]) .trust .wrap{background:#f6f4f2}
+/* dark mode: flip the light video, then let only brighter pixels through so its background melts into the card */
+:root[data-theme="dark"] .shield-vid{filter:invert(1) hue-rotate(180deg);mix-blend-mode:lighten}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]):not([data-theme="dark"]) .trust .wrap{background:var(--al-card)}
+ :root:not([data-theme="light"]) .shield-vid{filter:invert(1) hue-rotate(180deg);mix-blend-mode:lighten}
+}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1150,16 +1312,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- Gift cards: bouncing cards with a Sell gift cards button underneath -->
   <section class="gc" id="giftcards">
-    <div class="wrap">
-      <div class="bc-wrap" id="bcWrap">
-        <div class="bounce-cards" id="bcRoot" role="group" aria-label="Gift cards you can sell">
-          <div class="bounce-cards__card"><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Amazon.png" alt="Amazon gift card" width="240" height="240" draggable="false" loading="lazy" decoding="async"></div>
-          <div class="bounce-cards__card"><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Apple.png" alt="Apple gift card" width="240" height="240" draggable="false" loading="lazy" decoding="async"></div>
-          <div class="bounce-cards__card"><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Steam.png" alt="Steam gift card" width="240" height="240" draggable="false" loading="lazy" decoding="async"></div>
-          <div class="bounce-cards__card"><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Google%20Play.png" alt="Google Play gift card" width="240" height="240" draggable="false" loading="lazy" decoding="async"></div>
-          <div class="bounce-cards__card"><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/RAZOR%20GOLD.png" alt="Razer Gold gift card" width="240" height="240" draggable="false" loading="lazy" decoding="async"></div>
-        </div>
-      </div>
+    <div class="wrap"><h2 class="al-h">Sell your gift cards</h2>
+      <div class="nc-grid"><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Amazon%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Amazon gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Amazon.png" alt="" loading="lazy"><b>Amazon</b></a><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Apple%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Apple gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Apple.png" alt="" loading="lazy"><b>Apple</b></a><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Steam%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Steam gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Steam.png" alt="" loading="lazy"><b>Steam</b></a><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Google%20Play%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Google Play gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Google%20Play.png" alt="" loading="lazy"><b>Google Play</b></a><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Razer%20Gold%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Razer Gold gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/RAZOR%20GOLD.png" alt="" loading="lazy"><b>Razer Gold</b></a></div>
       <div class="gc-cta" data-ac><a class="btn red gc-sell" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20gift%20card" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg> Sell Gift Cards</a></div>
     </div>
   </section>
@@ -1177,8 +1331,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Trust -->
   <section class="trust" id="trust">
     <div class="wrap center" data-ac>
-      <img class="shield shield-light" src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/SHIELD%20VERSUSTRADE.png" alt="VersusTrade shield" loading="lazy" decoding="async">
-      <img class="shield shield-dark" src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/SHIELD%20VERSUSTRADE%20black%20%20background.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <video class="shield-vid" src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/b_Animate_only_the_exi%20(1).mp4" muted playsinline preload="auto" aria-label="VersusTrade shield"></video>
       <h2>Built Around Trust</h2>
       <p class="lead trust-copy">Digital assets move fast, and trust is what lets you move with confidence. At VersusTrade we keep our rates clear, our process simple and our team within reach, so you always know where you stand before you trade. Choose a brand that treats your trust as its most valuable asset.</p>
     </div>
@@ -1189,7 +1342,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap" data-ac>
       <h2>VersusTrade by Your Side</h2>
       <div class="card">
-        <h3>Customer Support</h3>
+        <a class="nc-go" href="#vtChat" aria-label="Open chat support" onclick="event.preventDefault();document.getElementById('supportChatBtn').click()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><h3>Customer Support</h3>
         <p>Not sure how to trade or stuck on a chart? Ask our assistant, or talk to a representative.</p>
         <div class="btns support-glass-actions">
           <a class="support-glass-btn" id="supportChatBtn" href="#vtChat" aria-label="Open VersusTrade chat support">
@@ -2420,8 +2573,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (p < 1) requestAnimationFrame(tick);
     })(t0);
   }
+  window.vtStats = { start: function () { if (!inView) { inView = true; ramp(); } }, reset: function () { if (inView) { inView = false; run++; show(0); } } };
   new IntersectionObserver(function (e) {
-    var r = e[0].intersectionRatio;
+    if (window.__seActive) return; var r = e[0].intersectionRatio;
     if (r >= 0.4 && !inView) { inView = true; ramp(); }
     else if (r === 0 && inView) { inView = false; run++; show(0); } // fully out of view: reset, ready for the next time
   }, { threshold: [0, 0.4] }).observe(band);
@@ -5514,6 +5668,273 @@ function createSim(gl) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(selectTab, 350); });
   else setTimeout(selectTab, 350);
+})();
+</script>
+<script id="hero-bricks-js">
+(function(){
+  document.querySelectorAll('.hero,#support .card').forEach(function(hero){
+  var c=document.createElement('canvas');c.className='vtBricks';c.setAttribute('aria-hidden','true');hero.prepend(c);
+  var x=c.getContext('2d'),S=22,R=150,waves=[],cells=new Map(),px=null,py=null,raf=0,w=0,h=0;
+  function size(){var d=window.devicePixelRatio||1;w=hero.clientWidth;h=hero.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);wake()}
+  function seed(i,j){var n=Math.sin(i*127.1+j*311.7)*43758.5453;return n-Math.floor(n)}
+  function wake(){if(!raf)raf=requestAnimationFrame(draw)}
+  function draw(){
+    raf=0;var moving=false;
+    if(px!==null)for(var i=Math.floor((px-R)/S);i<=(px+R)/S;i++)for(var j=Math.floor((py-R)/S);j<=(py+R)/S;j++){
+      var f=1-Math.hypot((i+.5)*S-px,(j+.5)*S-py)/R;if(f>0&&!cells.has(i+','+j))cells.set(i+','+j,{i:i,j:j,v:0})}
+    var now=performance.now();waves=waves.filter(function(a){return now-a.t<1400});
+    waves.forEach(function(a){var r=(now-a.t)*.45;moving=true;
+      for(var i=Math.floor((a.x-r-22)/S);i<=(a.x+r+22)/S;i++)for(var j=Math.floor((a.y-r-22)/S);j<=(a.y+r+22)/S;j++){
+        if(i<0||j<0||i*S>w||j*S>h)continue;
+        if(Math.abs(Math.hypot((i+.5)*S-a.x,(j+.5)*S-a.y)-r)<22){var k=i+','+j,q=cells.get(k)||{i:i,j:j,v:0};q.v=Math.max(q.v,.9*(1-(now-a.t)/1400));cells.set(k,q)}}});
+    x.clearRect(0,0,w,h);
+    var red=getComputedStyle(hero).getPropertyValue('--red').trim()||'#E11D2E';
+    cells.forEach(function(q,k){
+      var t=px===null?0:Math.max(0,1-Math.hypot((q.i+.5)*S-px,(q.j+.5)*S-py)/R)*(.35+.65*seed(q.i,q.j));
+      var d=t-q.v;q.v+=d*(d>0?.25:.07);if(Math.abs(t-q.v)>.004)moving=true;
+      if(q.v<.004&&!t){cells.delete(k);return}
+      if(hero.classList.contains('hero'))red='#ff7a45';var n=hero.classList.contains('hero')?0:seed(q.j,q.i);x.fillStyle=x.strokeStyle=n>.86?'hsl('+Math.round(260+(n-.86)*1000)%360+',85%,60%)':red;
+      x.globalAlpha=q.v*.3;x.fillRect(q.i*S+.5,q.j*S+.5,S-1,S-1);
+      x.lineWidth=.5;x.globalAlpha=q.v*.55;x.strokeRect(q.i*S+.75,q.j*S+.75,S-1.5,S-1.5);
+    });
+    if(moving)wake();
+  }
+  function move(e){var r=hero.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;wake()}
+  function leave(){px=py=null;wake()}
+  hero.addEventListener('pointermove',move);hero.addEventListener('pointerdown',move);
+  hero.addEventListener('pointerdown',function(e){if(e.target.closest('a,button')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=hero.getBoundingClientRect();waves.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});wake()});
+  hero.addEventListener('pointerleave',leave);hero.addEventListener('pointercancel',leave);
+  if(window.ResizeObserver)new ResizeObserver(size).observe(hero);else{addEventListener('resize',size);size()}
+  });
+})();
+</script>
+<script id="grainient-js">
+(function(){
+var VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+var FS=`precision highp float;varying vec2 v;uniform float t,asp,lo,seed,pk;
+vec2 hs(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.103,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy)*2.-1.;}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);
+return .5+.5*mix(mix(dot(hs(i),f),dot(hs(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(hs(i+vec2(0,1)),f-vec2(0,1)),dot(hs(i+vec2(1,1)),f-vec2(1,1)),u.x),u.y);}
+void main(){
+ vec2 p=(v-.5)*vec2(asp,1.),d=vec2(-.087,-.996),q=p/1.1+vec2(d.y,-d.x)*-t*.45;
+ vec2 w1=vec2(ns(q*.85+vec2(t*.11,t*.07)),ns(q*.85+vec2(4.1,1.7)-vec2(t*.08,t*.12)));
+ vec2 w2=vec2(ns(q*1.55+w1*1.8+vec2(1.3,7.1)+t*.05),ns(q*1.55+w1*1.8+vec2(6.4,2.2)-t*.06));
+ vec2 w=p+((w1-.5)*1.1+(w2-.5)*.55)*.77;
+ float s=mix(lo,1.,clamp(dot(w,d)+.5,0.,1.))*4.;
+ vec3 c0=vec3(.071,.059,.090),c1=vec3(.247,.051,.102),c2=vec3(.745,.071,.235),c3=vec3(.882,.114,.180),c4=vec3(.960,.380,.370);
+ vec3 c=mix(c0,c1,smoothstep(0.,1.,s));c=mix(c,c2,smoothstep(1.,2.,s));c=mix(c,c3,smoothstep(2.,3.,s));c=mix(c,c4,smoothstep(3.,4.,s));
+ if(pk>.5){c0=vec3(.98,.93,.89);c1=vec3(1.,.87,.79);c2=vec3(1.,.79,.67);c3=vec3(1.,.68,.55);c4=vec3(.99,.52,.46);c=mix(c0,c1,smoothstep(0.,1.,s));c=mix(c,c2,smoothstep(1.,2.,s));c=mix(c,c3,smoothstep(2.,3.,s));c=mix(c,c4,smoothstep(3.,4.,s));c=mix(c,vec3(.94,.27,.31),.28*smoothstep(1.4,4.,s)*(.35+.65*smoothstep(.1,.95,v.x)));if(pk>1.5)c*=vec3(.45,.36,.33);}
+ c+=(fract(sin(dot(gl_FragCoord.xy+seed,vec2(12.9898,78.233)))*43758.5453)-.5)*.08;
+ gl_FragColor=vec4(c,1.);}`;
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.hero,#tmTrade').forEach(function(el){
+  var c=document.createElement('canvas');c.className='vtGrad';c.setAttribute('aria-hidden','true');
+  var gl=c.getContext('webgl',{antialias:false});if(!gl)return;
+  function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+  gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  function u(n){return gl.getUniformLocation(pr,n)}
+  var ut=u('t'),ua=u('asp'),ul=u('lo'),us=u('seed'),up=u('pk'),t=17,last=0,raf=0,seen=true;
+  el.prepend(c);el.classList.add('hasGrad');
+  function dark(){var th=document.documentElement.dataset.theme;return el.id==='tmTrade'||th==='dark'||(th!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)}
+  function draw(now){
+    raf=0;var w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+    if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
+    if(last&&!still)t+=Math.min(.05,(now-last)/1000)*2.3*.16;last=now;
+    gl.uniform1f(ut,t);gl.uniform1f(ua,w/h);gl.uniform1f(ul,dark()?.15:.5);gl.uniform1f(us,still?0:Math.floor(now/42)%97);
+    gl.uniform1f(up,el.classList.contains('hero')?(dark()?2:1):0);gl.drawArrays(gl.TRIANGLES,0,3);
+    if(!still&&seen)raf=requestAnimationFrame(draw);
+  }
+  function wake(){if(!raf){last=0;raf=requestAnimationFrame(draw)}}
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen)wake()}).observe(el);
+  if(window.ResizeObserver)new ResizeObserver(wake).observe(el);
+  wake();
+});
+})();
+</script>
+<script id="scroll-expand-js">
+(function(){
+  var st=document.getElementById('stats'),grid=st&&st.querySelector('.stats-grid');
+  if(!grid||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cols=[].slice.call(grid.querySelectorAll('.stat-col'));
+  var track=document.createElement('div'),stage=document.createElement('div');
+  track.className='se-track';stage.className='se-stage';
+  grid.parentNode.insertBefore(track,grid);track.appendChild(stage);stage.appendChild(grid);
+  var title=document.createElement('div');title.className='se-title';title.textContent='100M+';
+  var hint=document.createElement('div');hint.className='se-hint';hint.textContent='Scroll';
+  grid.appendChild(title);grid.appendChild(hint);
+  st.classList.add('se-on');window.__seActive=true;var started=false;
+  var mob=matchMedia('(max-width:700px)'),SW=42,SH=58,SR=24,DIST=.8,HOLD=.15,cur=-1,tgt=0,raf=0,H=0,vh=0,ER=24;
+  function sm(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+  function apply(p){
+    var e=sm(0,1,p),w=SW+(100-SW)*e,h=SH+(100-SH)*e,ix=(100-w)/2,iy=(100-h)/2,r=SR+(ER-SR)*e;
+    grid.style.clipPath='inset('+iy+'% '+ix+'% '+iy+'% '+ix+'% round '+r+'px)';
+    var out=sm(.35,.7,p);title.style.opacity=1-out;title.style.transform='translateY('+(-28*out)+'px) scale('+(1+.06*out)+')';
+    var gone=sm(0,.12,p);hint.style.opacity=1-gone;
+    if(window.vtStats){if(p>.7&&!started){started=true;window.vtStats.start()}else if(p<.05&&started){started=false;window.vtStats.reset()}}
+    var inn=sm(.74,1,p);cols.forEach(function(c){c.style.opacity=inn;c.style.transform='translateY('+(18*(1-inn))+'px)'});
+  }
+  function measure(){
+    vh=innerHeight;grid.style.clipPath='none';H=grid.offsetHeight;ER=parseFloat(getComputedStyle(grid).borderTopLeftRadius)||24;
+    if(mob.matches){SW=66;SH=Math.min(58,Math.max(12,115/H*100))}else{SW=42;SH=58}
+    stage.style.height=H+'px';stage.style.setProperty('--se-top',Math.max(0,(vh-H)/2)+'px');
+    track.style.height=mob.matches?'auto':(H+vh*(DIST+HOLD))+'px';
+  }
+  function prog(){if(mob.matches){var tp=track.getBoundingClientRect().top;return Math.min(1,Math.max(0,(vh*.9-tp)/(vh*.5)))}
+  var T=Math.max(0,(vh-H)/2);return Math.min(1,Math.max(0,(T-track.getBoundingClientRect().top)/(vh*DIST)))}
+  function tick(){var d=tgt-cur;cur+=d*(1-Math.exp(-1/(mob.matches?2.5:6)));if(Math.abs(d)<.0004){cur=tgt;raf=0}else raf=requestAnimationFrame(tick);apply(cur)}
+  function onScroll(){tgt=prog();if(!raf)raf=requestAnimationFrame(tick)}
+  function onResize(){measure();tgt=cur=prog();apply(cur)}
+  measure();tgt=cur=prog();apply(cur);
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onResize);
+  if(window.ResizeObserver)new ResizeObserver(function(){var h=grid.style.clipPath;onResize()}).observe(document.body);
+})();
+</script>
+<script id="rates-move-js">
+(function(){
+  var sec=document.getElementById('rates'),grid=document.querySelector('.tm-grid'),rg=sec&&sec.querySelector('.rt-grid');
+  if(!sec||!grid||!rg)return;
+  var left=rg.querySelector('.rt-left'),how=left&&left.nextElementSibling;
+  if(!left||!how)return;
+  how.classList.add('rt-how');
+  var gc=document.getElementById('giftcards'),hs=document.createElement('section');
+  hs.className='rt-how-sec';hs.innerHTML='<div class="wrap"></div>';hs.firstChild.appendChild(how);
+  if(gc&&gc.parentNode)gc.parentNode.insertBefore(hs,gc.nextSibling);
+  var cols=grid.children,mq=matchMedia('(min-width:900px)'),box=document.createElement('div');
+  box.className='rt-box';
+  function place(){
+    if(mq.matches){sec.id='rates-sec';box.id='rates';box.appendChild(left);cols[0].appendChild(box);sec.classList.add('rt-moved')}
+    else{box.removeAttribute('id');sec.id='rates';rg.appendChild(left);if(box.parentNode)box.parentNode.removeChild(box);sec.classList.remove('rt-moved')}
+  }
+  place();
+  (mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place));
+})();
+</script>
+<script id="scroll-stack-js">
+(function(){
+  var hs=document.querySelector('.rt-how-sec');if(!hs)return;
+  var ceo=hs.nextElementSibling,how=hs.querySelector('.rt-how'),vid=ceo&&ceo.querySelector('#vtVideo'),h2=ceo&&ceo.querySelector('h2');
+  if(!how||!vid||!h2)return;
+  var sec=document.createElement('section');sec.className='stk';
+  var inner=document.createElement('div');inner.className='stk-inner';sec.appendChild(inner);
+  function slot(i,nodes){var sl=document.createElement('div');sl.className='stk-slot';sl.style.setProperty('--i',i);
+    var c=document.createElement('div');c.className='stk-card';nodes.forEach(function(n){c.appendChild(n)});sl.appendChild(c);inner.appendChild(sl);return c}
+  var cards=[slot(0,[how]),slot(1,[h2,vid])];
+  var end=document.createElement('div');end.className='stk-end';inner.appendChild(end);
+  hs.parentNode.insertBefore(sec,hs);hs.remove();ceo.remove();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var raf=0;
+  function top(){return Math.max(84,Math.min(130,innerHeight*.14))}
+  function update(){
+    raf=0;var st=top();sec.style.setProperty('--stk-top',st+'px');
+    var tops=cards.map(function(c){return c.parentNode.getBoundingClientRect().top}),hts=cards.map(function(c){return c.offsetHeight});
+    cards.forEach(function(c,i){
+      var depth=0;
+      for(var j=i+1;j<cards.length;j++){
+        var pin=st+(j-1)*24,start=pin+hts[j-1],span=Math.max(1,start-pin-24);
+        depth+=Math.min(1,Math.max(0,(start-tops[j])/span));
+      }
+      c.style.transform=depth<.0005?'':'scale('+Math.max(.8,1-depth*.05).toFixed(4)+')';
+      c.style.setProperty('--dim',(1-Math.pow(.8,depth)).toFixed(3));
+    });
+  }
+  function go(){if(!raf)raf=requestAnimationFrame(update)}
+  addEventListener('scroll',go,{passive:true});addEventListener('resize',go);
+  if(window.ResizeObserver)new ResizeObserver(go).observe(inner);
+  update();
+})();
+</script>
+<script id="stack-mosaic-js">
+(function(){
+  var card=document.querySelector('.stk-card');if(!card||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.createElement('canvas');c.className='stk-mosaic';c.setAttribute('aria-hidden','true');card.prepend(c);card.classList.add('has-mosaic');
+  var x=c.getContext('2d'),S=12,R=130,w=0,h=0,cells=new Map(),t=0,last=0,raf=0,seen=true,mouse=null;
+  function seed(i,j){var n=Math.sin(i*127.1+j*311.7)*43758.5453;return n-Math.floor(n)}
+  function size(){var d=devicePixelRatio||1;w=card.clientWidth;h=card.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)}
+  function draw(now){
+    raf=0;if(!seen)return;
+    t+=last?Math.min(.05,(now-last)/1000):0;last=now;
+    var pts=[{x:w*(.5+.46*Math.sin(t*1.1)),y:h*(.5+.4*Math.sin(t*1.6+1))},{x:w*(.5+.44*Math.cos(t*.75+2)),y:h*(.5+.38*Math.sin(t*.95+.5))},{x:w*(.5+.4*Math.sin(t*1.35+4)),y:h*(.5+.42*Math.cos(t*1.2+3))},{x:w*(.5+.48*Math.cos(t*.55+5)),y:h*(.5+.36*Math.sin(t*1.9+2))}];
+    if(mouse)pts.push(mouse);
+    var red=getComputedStyle(card).getPropertyValue('--red').trim()||'#E11D2E';
+    x.clearRect(0,0,w,h);
+    var i0=0,i1=Math.ceil(w/S),j0=0,j1=Math.ceil(h/S);
+    for(var i=i0;i<i1;i++)for(var j=j0;j<j1;j++){
+      var cx=(i+.5)*S,cy=(j+.5)*S,f=0;
+      for(var k=0;k<pts.length;k++)f=Math.max(f,1-Math.hypot(cx-pts[k].x,cy-pts[k].y)/R);
+      var key=i+','+j,q=cells.get(key);
+      var tg=f>0?f*(.35+.65*seed(j,i)):0;
+      if(!q){if(tg<=0)continue;q={v:0};cells.set(key,q)}
+      q.v+=(tg-q.v)*(tg>q.v?.4:.12);
+      if(q.v<.004&&!tg){cells.delete(key);continue}
+      var n=seed(j,i);x.fillStyle=x.strokeStyle=n>.88?'hsl('+Math.round(260+(n-.88)*1000)%360+',85%,60%)':red;
+      x.globalAlpha=q.v*.34;x.fillRect(i*S+.5,j*S+.5,S-1,S-1);
+      x.lineWidth=.5;x.globalAlpha=q.v*.6;x.strokeRect(i*S+.75,j*S+.75,S-1.5,S-1.5);
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  function wake(){if(!raf&&seen){last=0;raf=requestAnimationFrame(draw)}}
+  card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect(),sc=r.width/card.offsetWidth||1;mouse={x:(e.clientX-r.left)/sc,y:(e.clientY-r.top)/sc}});
+  card.addEventListener('pointerleave',function(){mouse=null});
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen)wake()}).observe(card);
+  if(window.ResizeObserver)new ResizeObserver(size).observe(card);else addEventListener('resize',size);
+  size();wake();
+})();
+</script>
+<script id="dark-band-js">
+(function(){
+  var stk=document.querySelector('.stk'),trust=document.querySelector('main>section.trust');
+  if(!stk||!trust||stk.parentNode!==trust.parentNode)return;
+  var band=document.createElement('div');band.className='dark-band';
+  stk.parentNode.insertBefore(band,stk);band.appendChild(stk);band.appendChild(trust);
+})();
+</script>
+<script id="gradual-blur-js">
+(function(){
+  if(!(CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)')))return;
+  var N=8,STRENGTH=2,maxBlur=STRENGTH*12,root=document.createElement('div');
+  root.className='gblur';root.setAttribute('aria-hidden','true');
+  function level(u){return maxBlur*(Math.pow(2,4*u)-1)/15}
+  for(var i=0;i<N;i++){
+    var from=level(i/N),to=level((i+1)/N),r=Math.sqrt(Math.max(to*to-from*from,0)).toFixed(3);
+    var f='blur(calc('+r+'px * var(--gb-reveal)))',m='linear-gradient(to bottom,transparent '+(i/N*100).toFixed(2)+'%,#000 '+((i+1)/N*100).toFixed(2)+'%)';
+    var d=document.createElement('div');
+    d.style.cssText='backdrop-filter:'+f+';-webkit-backdrop-filter:'+f+';mask-image:'+m+';-webkit-mask-image:'+m;
+    root.appendChild(d);
+  }
+  var stops=[];for(var k=0;k<=8;k++){var u=k/8,a=u*u*u*(u*(u*6-15)+10);stops.push('rgba(0,0,0,'+a.toFixed(3)+') '+(u*100).toFixed(1)+'%')}
+  var w=document.createElement('div'),wm='linear-gradient(to bottom,'+stops.join(',')+')';
+  w.className='gb-wash';w.style.cssText='mask-image:'+wm+';-webkit-mask-image:'+wm;root.appendChild(w);
+  document.body.appendChild(root);
+  function update(){
+    var de=document.documentElement,room=de.scrollHeight-innerHeight-scrollY,reach=Math.max(root.getBoundingClientRect().height,1);
+    root.style.setProperty('--gb-reveal',Math.min(1,Math.max(0,room/reach)).toFixed(3));
+  }
+  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
+  if(window.ResizeObserver)new ResizeObserver(update).observe(document.body);
+  update();
+})();
+</script>
+<script id="metal-names-js">
+(function(){
+  document.querySelectorAll('.nc').forEach(function(c){
+    var b=c.querySelector('b');if(!b)return;
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.classList.add('nc-hot');b.style.setProperty('--mp',(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*100).toFixed(1)+'%')});
+    c.addEventListener('pointerleave',function(){c.classList.remove('nc-hot')});
+  });
+})();
+</script>
+<script id="shield-video-js">
+(function(){
+  var v=document.querySelector('.shield-vid');if(!v)return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches,done=false;
+  function play(){if(done)return;done=true;var p=v.play();if(p&&p.catch)p.catch(function(){done=false})}
+  if(still){v.addEventListener('loadedmetadata',function(){try{v.currentTime=Math.max(0,v.duration-.05)}catch(e){}});return}
+  if(window.IntersectionObserver){
+    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){play();io.disconnect()}},{threshold:.4});io.observe(v);
+  }else play();
 })();
 </script>
 </body>
