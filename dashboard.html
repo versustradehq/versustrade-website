@@ -1446,6 +1446,19 @@ body:has(#v-rates.on){overflow:hidden!important;overscroll-behavior:none}
 #tabs.seg-js>button[aria-selected="true"]{background:transparent!important;box-shadow:none!important}
 #tabs>.seg-thumb{position:absolute;z-index:0;top:3px;bottom:3px;left:0;border-radius:999px;background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.12);will-change:transform;pointer-events:none}
 </style>
+<style id="dash-redesign">
+/* 1. black with a red glow instead of wine, to match the homepage */
+.band{background:radial-gradient(110% 160% at 100% 100%,rgba(225,29,46,.34),transparent 60%),linear-gradient(100deg,#0a0a0a 0%,#151515 100%)}
+.dp{background:radial-gradient(110% 150% at 100% 100%,rgba(225,29,46,.4),transparent 62%),linear-gradient(100deg,#0a0a0a 0%,#151515 100%)}
+.sw-card{background:radial-gradient(90% 150% at 100% 110%,rgba(225,29,46,.48),transparent 62%),linear-gradient(100deg,#0a0a0a 0%,#161616 100%)}
+.sw-card.alt{background:radial-gradient(90% 150% at 100% 110%,rgba(240,56,74,.58),transparent 64%),linear-gradient(100deg,#0e0e0e 0%,#1a1a1a 100%)}
+/* 2. Overview: one neutral card colour, only the small icons keep a status colour */
+.ov .oc:nth-child(n),:root[data-theme="dark"] .ov .oc:nth-child(n){background:var(--dt-card)!important;box-shadow:inset 0 0 0 1px var(--dt-edge)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ov .oc:nth-child(n){background:var(--dt-card)!important}}
+/* 3. Trade history: neutral card, with a clear action when empty */
+#trades>.card{background:var(--dt-card)!important;border:1px solid var(--dt-edge)}
+#trades .empty .dt-cta{display:inline-flex;margin-top:16px}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3827,6 +3840,19 @@ document.querySelectorAll('#tmTrade').forEach(function(el){
   if(window.ResizeObserver)new ResizeObserver(function(){layout(true)}).observe(seg);
   addEventListener('resize',function(){layout(true)});
   layout(true);
+})();
+</script>
+<script id="dash-empty-cta">
+(function(){
+  var t=document.getElementById('trades');if(!t)return;
+  function add(){
+    t.querySelectorAll('.empty').forEach(function(e){
+      if(e.querySelector('.dt-cta')||!/No trades found/i.test(e.textContent))return;
+      var a=document.createElement('a');a.className='bt red sm dt-cta';a.href='#trade';a.setAttribute('data-go','trade');a.textContent='Start a trade';
+      e.appendChild(document.createElement('br'));e.appendChild(a);
+    });
+  }
+  add();new MutationObserver(add).observe(t,{childList:true,subtree:true});
 })();
 </script>
 </body>
