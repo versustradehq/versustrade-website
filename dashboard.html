@@ -1412,6 +1412,40 @@ body:has(#v-rates.on){overflow:hidden!important;overscroll-behavior:none}
 .main .card .chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
 @media (max-width:640px){.main .card{border-radius:24px}.th{display:none}}
 </style>
+<style id="dash-trade-style">
+/* Buy & Sell Crypto and Markets cards, styled like the homepage. Scoped to #markets / #mkts only. */
+:root{--dt-card:#F6F5F3;--dt-edge:#E9E6E2}
+:root[data-theme="dark"]{--dt-card:#1A1A1A;--dt-edge:#2A2A2A}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--dt-card:#1A1A1A;--dt-edge:#2A2A2A}}
+#markets,#mkts{--box-radius:24px}
+#markets{--box-dark:#141414}
+#mkts .tm-card{background:var(--dt-card)!important;border:1px solid var(--dt-edge)}
+#tmTrade{position:relative;isolation:isolate;overflow:hidden;color:#fff;border:0!important;
+ background:linear-gradient(180deg,#141414 55%,color-mix(in srgb,var(--red) 72%,#141414) 88%,#ff9a85 100%)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 14px 34px -10px color-mix(in srgb,var(--red) 65%,transparent)}
+#tmTrade::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-34px;height:46%;z-index:-1;pointer-events:none;filter:blur(18px);
+ background:radial-gradient(45% 34% at 22% 90%,#ffe3d6 0,transparent 100%),radial-gradient(40% 30% at 68% 92%,#fff0e8 0,transparent 100%),radial-gradient(60% 55% at 48% 100%,#ff8a70 0,transparent 100%),radial-gradient(50% 75% at 12% 100%,var(--red) 0,transparent 100%),radial-gradient(55% 80% at 86% 100%,var(--red) 0,transparent 100%),linear-gradient(to top,color-mix(in srgb,var(--red) 75%,transparent),transparent)}
+#tmTrade.hasGrad.hasGrad{background:#141414!important}
+#tmTrade.hasGrad::after{display:none}
+#tmTrade .tm-go{box-shadow:none}
+#tmTrade .tm-go:not(.sell){background:#fff;color:#141414;border-color:#fff}
+#tmTrade .tm-sheet{background:#141414!important}
+.vtGrad{position:absolute;left:0;bottom:0;width:100%;height:64%;z-index:-2;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 35%,transparent);mask-image:linear-gradient(to top,#000 35%,transparent)}
+#tmTrade>.vtGrad{opacity:.78}
+</style>
+<style id="dash-overview-grey">
+/* Completed card: grey instead of green */
+.ov .oc:nth-child(1){background:#EDEDEF}
+:root[data-theme="dark"] .ov .oc:nth-child(1){background:#26272B}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ov .oc:nth-child(1){background:#26272B}}
+</style>
+<style id="dash-seg-style">
+/* Trade history tabs: a sliding thumb with a springy stretch, like the Buy / Sell switch */
+#tabs{position:relative}
+#tabs>button{position:relative;z-index:1;transition:color .25s}
+#tabs.seg-js>button[aria-selected="true"]{background:transparent!important;box-shadow:none!important}
+#tabs>.seg-thumb{position:absolute;z-index:0;top:3px;bottom:3px;left:0;border-radius:999px;background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.12);will-change:transform;pointer-events:none}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -3718,5 +3752,82 @@ function paintAccountFilter(){var d=$('accountFilterDialog');if(!d)return;var st
 })();
 </script>
 
+<script id="dash-trade-grad-js">
+(function(){
+var VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+var FS=`precision highp float;varying vec2 v;uniform float t,asp,lo,seed,pk;
+vec2 hs(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.103,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy)*2.-1.;}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);
+return .5+.5*mix(mix(dot(hs(i),f),dot(hs(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(hs(i+vec2(0,1)),f-vec2(0,1)),dot(hs(i+vec2(1,1)),f-vec2(1,1)),u.x),u.y);}
+void main(){
+ vec2 p=(v-.5)*vec2(asp,1.),d=vec2(-.087,-.996),q=p/1.1+vec2(d.y,-d.x)*-t*.45;
+ vec2 w1=vec2(ns(q*.85+vec2(t*.11,t*.07)),ns(q*.85+vec2(4.1,1.7)-vec2(t*.08,t*.12)));
+ vec2 w2=vec2(ns(q*1.55+w1*1.8+vec2(1.3,7.1)+t*.05),ns(q*1.55+w1*1.8+vec2(6.4,2.2)-t*.06));
+ vec2 w=p+((w1-.5)*1.1+(w2-.5)*.55)*.77;
+ float s=mix(lo,1.,clamp(dot(w,d)+.5,0.,1.))*4.;
+ vec3 c0=vec3(.071,.059,.090),c1=vec3(.247,.051,.102),c2=vec3(.745,.071,.235),c3=vec3(.882,.114,.180),c4=vec3(.960,.380,.370);
+ vec3 c=mix(c0,c1,smoothstep(0.,1.,s));c=mix(c,c2,smoothstep(1.,2.,s));c=mix(c,c3,smoothstep(2.,3.,s));c=mix(c,c4,smoothstep(3.,4.,s));
+ if(pk>.5){c0=vec3(.98,.93,.89);c1=vec3(1.,.87,.79);c2=vec3(1.,.79,.67);c3=vec3(1.,.68,.55);c4=vec3(.99,.52,.46);c=mix(c0,c1,smoothstep(0.,1.,s));c=mix(c,c2,smoothstep(1.,2.,s));c=mix(c,c3,smoothstep(2.,3.,s));c=mix(c,c4,smoothstep(3.,4.,s));c=mix(c,vec3(.94,.27,.31),.28*smoothstep(1.4,4.,s)*(.35+.65*smoothstep(.1,.95,v.x)));if(pk>1.5)c*=vec3(.45,.36,.33);}
+ c+=(fract(sin(dot(gl_FragCoord.xy+seed,vec2(12.9898,78.233)))*43758.5453)-.5)*.08;
+ gl_FragColor=vec4(c,1.);}`;
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('#tmTrade').forEach(function(el){
+  var c=document.createElement('canvas');c.className='vtGrad';c.setAttribute('aria-hidden','true');
+  var gl=c.getContext('webgl',{antialias:false});if(!gl)return;
+  function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+  gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  function u(n){return gl.getUniformLocation(pr,n)}
+  var ut=u('t'),ua=u('asp'),ul=u('lo'),us=u('seed'),up=u('pk'),t=17,last=0,raf=0,seen=true;
+  el.prepend(c);el.classList.add('hasGrad');
+  function dark(){var th=document.documentElement.dataset.theme;return el.id==='tmTrade'||th==='dark'||(th!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)}
+  function draw(now){
+    raf=0;var w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+    if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
+    if(last&&!still)t+=Math.min(.05,(now-last)/1000)*2.3*.16;last=now;
+    gl.uniform1f(ut,t);gl.uniform1f(ua,w/h);gl.uniform1f(ul,dark()?.15:.5);gl.uniform1f(us,still?0:Math.floor(now/42)%97);
+    gl.uniform1f(up,el.classList.contains('hero')?(dark()?2:1):0);gl.drawArrays(gl.TRIANGLES,0,3);
+    if(!still&&seen)raf=requestAnimationFrame(draw);
+  }
+  function wake(){if(!raf){last=0;raf=requestAnimationFrame(draw)}}
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen)wake()}).observe(el);
+  if(window.ResizeObserver)new ResizeObserver(wake).observe(el);
+  wake();
+});
+})();
+</script>
+<script id="dash-seg-thumb">
+(function(){
+  var seg=document.getElementById('tabs');if(!seg)return;
+  var btns=[].slice.call(seg.querySelectorAll('button[role="tab"]'));if(btns.length<2)return;
+  var thumb=document.createElement('span');thumb.className='seg-thumb';thumb.setAttribute('aria-hidden','true');
+  seg.insertBefore(thumb,seg.firstChild);seg.classList.add('seg-js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var x=0,v=0,tx=0,raf=0,last=0,ready=false;
+  function sel(){for(var i=0;i<btns.length;i++)if(btns[i].getAttribute('aria-selected')==='true')return btns[i];return btns[0]}
+  function layout(snap){
+    var b=sel();if(!b.offsetWidth)return;
+    thumb.style.width=b.offsetWidth+'px';tx=b.offsetLeft;
+    if(snap||!ready||reduce){x=tx;v=0;ready=true;draw()}else go();
+  }
+  function draw(){
+    var st=Math.min(.22,Math.abs(v)/5000),sy=1-st*.14;
+    thumb.style.transform='translateX('+x.toFixed(2)+'px) scale('+(1+st).toFixed(4)+','+sy.toFixed(4)+')';
+  }
+  function step(now){
+    var dt=Math.min(.032,(now-last)/1000);last=now;
+    var k=380,c=26,a=k*(tx-x)-c*v;v+=a*dt;x+=v*dt;draw();
+    if(Math.abs(tx-x)<.2&&Math.abs(v)<4){x=tx;v=0;draw();raf=0;return}
+    raf=requestAnimationFrame(step);
+  }
+  function go(){if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
+  new MutationObserver(function(){layout(false)}).observe(seg,{attributes:true,subtree:true,attributeFilter:['aria-selected']});
+  if(window.ResizeObserver)new ResizeObserver(function(){layout(true)}).observe(seg);
+  addEventListener('resize',function(){layout(true)});
+  layout(true);
+})();
+</script>
 </body>
 </html>
