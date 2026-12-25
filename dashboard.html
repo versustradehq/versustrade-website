@@ -1525,6 +1525,13 @@ body:has(#v-rates.on){overflow:hidden!important;overscroll-behavior:none}
 .dt-rocket-card .rk{position:absolute!important;z-index:0!important;right:-26px;bottom:-34px;width:150px;height:150px;pointer-events:none;opacity:.95}
 .dt-rocket-card .rk svg{display:block;width:100%!important;height:100%!important}
 </style>
+<style id="dt-one-card">
+/* phones: one offer card at a time, no peeking neighbours and no faded sides */
+@media(max-width:699px){
+ .dt-offers{margin-right:0;padding-right:0;-webkit-mask-image:none;mask-image:none}
+ .dt-offer{flex:0 0 100%;min-width:0;max-width:none}
+}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -4002,7 +4009,7 @@ document.querySelectorAll('#tmTrade').forEach(function(el){
 <script id="dash-news-url">
 /* Paste your Cloudflare Worker address between the quotes, for example 'https://vt-news.your-name.workers.dev'.
    While it is empty, the news card shows "not connected yet". */
-window.VT_NEWS_URL='';
+window.VT_NEWS_URL='https://news-worker.versustradehq.workers.dev';
 </script>
 <script id="dash-news">
 /* Crypto news card, the third card in the sliding offers row.
