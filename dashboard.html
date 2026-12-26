@@ -3999,7 +3999,10 @@ document.querySelectorAll('#tmTrade').forEach(function(el){
     idx=(current()+1)%cards.length;
     row.scrollTo({left:row.scrollLeft+(cards[idx].getBoundingClientRect().left-row.getBoundingClientRect().left),behavior:'smooth'});
   }
-  function restart(){clearInterval(timer);timer=setInterval(next,EVERY)}
+  /* the news card stays on screen longer (16s) so its headlines can be read */
+  function dwellFor(i){var c=cards[i];return c&&c.classList.contains('dt-news')?16000:EVERY}
+  function restart(){clearTimeout(timer);idx=current();timer=setTimeout(tick,dwellFor(idx))}
+  function tick(){next();timer=setTimeout(tick,dwellFor(idx))}
   ['pointerdown','touchstart','wheel','keydown','focusin'].forEach(function(e){row.addEventListener(e,restart,{passive:true})});
   if(window.IntersectionObserver)new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible)restart()}).observe(row);
   document.addEventListener('visibilitychange',restart);
@@ -4033,13 +4036,19 @@ window.VT_NEWS_URL='https://news-worker.versustradehq.workers.dev';
     [T,M].forEach(function(e){e.classList.add('out')});
     setTimeout(function(){
       T.textContent=x.title;
-      M.innerHTML=(x.important?'<span class="nw-hot">Major</span> · ':'')+esc(x.source||'')+(x.published?' · '+esc(ago(x.published)):'');
+      M.innerHTML=[x.important?'<span class="nw-hot">Major</span>':'',x.published?esc(ago(x.published)):''].filter(Boolean).join(' · ');
       C.innerHTML=(x.coins||[]).slice(0,2).map(function(c){return '<span>'+esc(c)+'</span>'}).join('');
       A.href=safe(x.url);A.style.display='';
       [T,M].forEach(function(e){e.classList.remove('out')});
     },items.length>1?300:0);
   }
-  function start(){clearInterval(rot);i=0;show(0);if(items.length>1)rot=setInterval(function(){if(visible&&!document.hidden){i++;show(i)}},7000)}
+  function start(){clearInterval(rot);i=0;show(0);if(items.length>1)rot=setInterval(function(){if(visible&&!document.hidden){i++;show(i)}},8000)}
+  function unavailable(){
+    K.classList.add('off');
+    if(items.length)return; /* keep showing the last headlines if a refresh fails */
+    clearInterval(rot);T.textContent='News is unavailable right now';M.textContent='Check back later.';C.innerHTML='';A.style.display='none';
+  }
+  if(URL_){T.textContent='Loading headlines';M.textContent='Fetching the latest crypto stories.'}
   function gone(){wrap.remove();if(dots&&dots.lastElementChild)dots.removeChild(dots.lastElementChild)}
   function load(){
     if(!URL_||busy)return;busy=true;
@@ -4047,9 +4056,9 @@ window.VT_NEWS_URL='https://news-worker.versustradehq.workers.dev';
     fetch(URL_,{headers:{Accept:'application/json'},signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
       items=((d&&d.items)||[]).filter(function(x){return x&&x.title&&safe(x.url)}).slice(0,5);
       if(!items.length)throw 0;K.classList.remove('off');if(!wrap.isConnected){row.appendChild(wrap);if(dots)dots.appendChild(document.createElement('i'))}start();
-    }).catch(function(){if(!items.length&&wrap.isConnected)gone();else K.classList.add('off')}).then(function(){clearTimeout(to);busy=false});
+    }).catch(function(err){console.warn('Crypto news could not load. Check the Worker address and that this site is allowed in the Worker (CORS).',err);unavailable();setTimeout(load,60000)}).then(function(){clearTimeout(to);busy=false});
   }
-  if(window.IntersectionObserver)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(wrap);
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){var was=visible;visible=e[0].isIntersecting;if(visible&&!was&&items.length)start()},{threshold:.6}).observe(wrap);
   load();setInterval(function(){if(!document.hidden)load()},300000);
 })();
 </script>
