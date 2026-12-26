@@ -1532,6 +1532,18 @@ body:has(#v-rates.on){overflow:hidden!important;overscroll-behavior:none}
  .dt-offer{flex:0 0 100%;min-width:0;max-width:none}
 }
 </style>
+<style id="dt-fixed-height">
+/* every offer card keeps the same fixed size, whatever the news says */
+.dt-offer{height:140px;min-height:0}
+.dt-offer .sw-card{height:100%;min-height:0;box-sizing:border-box}
+@media(min-width:700px){.dt-offer{height:153px}}
+.dt-news .sw-card{padding-top:12px;padding-bottom:12px}
+.dt-news .sw-t b{font-size:16px;line-height:1.25}
+.dt-news .nw-k{margin-bottom:3px}
+.dt-news .nw-left{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0;flex:1 1 auto;font-size:13px;line-height:1.3;color:rgba(255,255,255,.75)}
+.dt-news .nw-left #nwM{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dt-news .sw-r{align-items:center}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -4023,7 +4035,7 @@ window.VT_NEWS_URL='https://news-worker.versustradehq.workers.dev';
 (function(){
   var URL_=window.VT_NEWS_URL||'',row=document.querySelector('.dt-offers'),dots=document.querySelector('.dt-dots');if(!row)return;
   var wrap=document.createElement('div');wrap.className='dt-offer dt-news';
-  wrap.innerHTML='<div class="sw-card"><div class="sw-t"><span class="nw-k off"><i></i>Crypto news</span><b class="nw-fade" id="nwT">Major headlines, live</b><span class="nw-fade" id="nwM">Connect a news feed to see headlines here.</span></div><div class="sw-r"><div class="nw-chips" id="nwC"></div><a class="bt red sm" id="nwA" href="#" target="_blank" rel="noopener noreferrer" style="display:none">Read</a></div></div>';
+  wrap.innerHTML='<div class="sw-card"><div class="sw-t"><span class="nw-k off"><i></i>Crypto news</span><b class="nw-fade" id="nwT">Major headlines, live</b></div><div class="sw-r"><div class="nw-left"><span class="nw-fade" id="nwM">Connect a news feed to see headlines here.</span><div class="nw-chips" id="nwC"></div></div><a class="bt red sm" id="nwA" href="#" target="_blank" rel="noopener noreferrer" style="display:none">Read</a></div></div>';
   row.appendChild(wrap);
   if(dots)dots.appendChild(document.createElement('i'));
   var T=wrap.querySelector('#nwT'),M=wrap.querySelector('#nwM'),C=wrap.querySelector('#nwC'),A=wrap.querySelector('#nwA'),K=wrap.querySelector('.nw-k');
