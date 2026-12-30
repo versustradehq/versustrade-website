@@ -1171,6 +1171,51 @@ main>section.tm .tm-grid>div+div .tm-card{border-radius:var(--hr-card);box-shado
 /* the small trust strip under the stats: same hairline and spacing as the cards */
 main>div:has(+ #markets) .tm-grid,.stats+div{margin-top:0}
 </style>
+<style id="home-refine-2">
+/* ===== bigger homepage refinement. To undo it, delete this whole style block ===== */
+/* 1. Markets card grows to the height of the Buy & Sell + rate card column (desktop) */
+@media(min-width:900px){
+ main>section.tm .tm-grid{align-items:stretch!important}
+ main>section.tm .tm-grid>div:nth-child(2){display:flex;flex-direction:column}
+ main>section.tm .tm-grid>div:nth-child(2)>.tm-card{flex:1 1 auto}
+}
+/* 2. the two-point strip under the stats becomes a pair of matching cards */
+.strip{border:0!important;background:none!important;padding:8px 0 0!important}
+.strip .wrap{display:grid!important;grid-template-columns:1fr 1fr;gap:16px}
+.strip .wrap>div{display:grid;gap:4px;align-content:center;padding:22px 24px;border:1px solid var(--hr-line);border-radius:var(--hr-card);background:var(--bg);box-shadow:var(--hr-shadow);text-align:center;border-left:1px solid var(--hr-line)!important}
+@media(max-width:600px){.strip .wrap{grid-template-columns:1fr;gap:12px}}
+/* 3. one even gap between the main sections */
+main>section.tm,main>section.gc,main>section.side{padding-top:80px!important}
+.dark-band{margin-top:80px}
+/* 4. calmer hero and support: fainter grid and hover squares */
+.hero::before{opacity:.6}
+.vtBricks,.stk-mosaic{opacity:.72}
+</style>
+<style id="globe-caption-gap">
+/* a little breathing room between the globe (and its rim) and the caption */
+.hero .hero-globe-cap{margin-top:calc(-11% + 22px)}
+@media(min-width:900px){.hero .hero-globe-cap{margin-top:calc(-11% + 16px)}}
+</style>
+<style id="menu-black">
+/* currency / network dropdowns inside the Buy & Sell card: black like the card */
+#tmTrade .tm-menu{background:#141414!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 14px 32px rgba(0,0,0,.5)!important}
+#tmTrade .tm-menu button{color:#fff}
+#tmTrade .tm-menu button small{color:rgba(255,255,255,.6)}
+#tmTrade .tm-menu button:hover,#tmTrade .tm-menu button[aria-selected="true"]{background:rgba(255,255,255,.1)!important}
+</style>
+<style id="chat-teaser-style">
+.vt-teaser{position:fixed;right:20px;bottom:calc(20px + 58px + 14px + env(safe-area-inset-bottom,0px));z-index:91;max-width:min(280px,calc(100vw - 40px));display:flex;align-items:stretch;
+ background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:18px 18px 6px 18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.08);transform-origin:100% 100%;animation:vtTeaserIn .4s cubic-bezier(.22,1,.36,1) both}
+.vt-teaser[hidden]{display:none}
+.vt-teaser.out{animation:vtTeaserOut .22s ease both}
+.vt-teaser-msg{flex:1;padding:14px 8px 14px 16px;border:0;background:none;color:inherit;font:inherit;font-size:14.5px;font-weight:600;line-height:1.4;text-align:left;cursor:pointer}
+.vt-teaser-x{align-self:flex-start;display:grid;place-items:center;width:30px;height:30px;margin:6px 6px 0 0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
+.vt-teaser-x:hover{background:var(--pill,rgba(0,0,0,.06));color:var(--text)}
+.vt-teaser-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@keyframes vtTeaserIn{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes vtTeaserOut{to{opacity:0;transform:translateY(6px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){.vt-teaser,.vt-teaser.out{animation:none}}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1341,8 +1386,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Gift cards: bouncing cards with a Sell gift cards button underneath -->
   <section class="gc" id="giftcards">
     <div class="wrap"><h2 class="al-h">Sell your gift cards</h2>
-      <div class="nc-grid"><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Amazon%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Amazon gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Amazon.png" alt="" loading="lazy"><b>Amazon</b></a><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Apple%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Apple gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Apple.png" alt="" loading="lazy"><b>Apple</b></a><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Steam%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Steam gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Steam.png" alt="" loading="lazy"><b>Steam</b></a><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Google%20Play%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Google Play gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Google%20Play.png" alt="" loading="lazy"><b>Google Play</b></a><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Razer%20Gold%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Razer Gold gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/RAZOR%20GOLD.png" alt="" loading="lazy"><b>Razer Gold</b></a></div>
-      <div class="gc-cta" data-ac><a class="btn red gc-sell" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20gift%20card" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg> Sell Gift Cards</a></div>
+      <div class="nc-grid"><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Amazon%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Amazon gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Amazon.png" alt="" loading="eager" decoding="async"><b>Amazon</b></a><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Apple%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Apple gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Apple.png" alt="" loading="eager" decoding="async"><b>Apple</b></a><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Steam%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Steam gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Steam.png" alt="" loading="eager" decoding="async"><b>Steam</b></a><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Google%20Play%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Google Play gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/Google%20Play.png" alt="" loading="eager" decoding="async"><b>Google Play</b></a><a class="nc" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20Razer%20Gold%20gift%20card" target="_blank" rel="noopener" aria-label="Sell Razer Gold gift card"><span class="nc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><img src="https://pub-d09b462a1f3c4a8c8b73f79bcf29c60e.r2.dev/RAZOR%20GOLD.png" alt="" loading="eager" decoding="async"><b>Razer Gold</b></a></div>
+      <div class="gc-cta" data-ac><a class="btn red gc-sell" data-gc href="https://api.whatsapp.com/send?phone=2349015508108&amp;text=Hi%20VersusTrade%2C%20I%20want%20to%20sell%20a%20gift%20card" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg> See more Gift Cards</a></div>
     </div>
   </section>
 
@@ -5973,28 +6018,69 @@ document.querySelectorAll('.hero,#tmTrade').forEach(function(el){
   function pad(){return parseFloat(getComputedStyle(g).paddingLeft)||0}
   function set(){return orig.length?(orig[orig.length-1].offsetLeft+orig[orig.length-1].offsetWidth+parseFloat(getComputedStyle(g).columnGap||12))-orig[0].offsetLeft:0}
   function home(){return orig[0].offsetLeft-pad()}
-  function jump(d){busy=true;g.style.scrollSnapType='none';g.scrollLeft+=d;requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.scrollSnapType='';busy=false})})}
+  /* put every copy of a card at exactly the same point of its shimmer, so jumping between copies is invisible */
+  function syncShimmer(){
+    var kids=[].slice.call(g.children);
+    var ref=orig.map(function(n){var b=n.querySelector('b'),a=b&&b.getAnimations&&b.getAnimations()[0];return a?a.currentTime:null});
+    kids.forEach(function(n,k){var b=n.querySelector('b');if(!b||!b.getAnimations)return;var a=b.getAnimations()[0],t=ref[k%orig.length];if(a&&t!=null)a.currentTime=t});
+  }
+  function jump(d){syncShimmer();busy=true;g.style.scrollSnapType='none';g.scrollLeft+=d;requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.scrollSnapType='';busy=false})})}
   function check(){
     raf=0;if(busy)return;var w=set(),h=home(),x=g.scrollLeft;
     if(x<h-w/2)jump(w);else if(x>h+w/2)jump(-w);
   }
-  function onScroll(){if(!raf)raf=requestAnimationFrame(check)}
+  /* Jump back to the middle copy only once the row has come to rest, so the move is never interrupted.
+     The copies are identical, so the jump itself cannot be seen. */
+  var idle=0,touching=false;
+  function settle(){clearTimeout(idle);idle=setTimeout(function(){if(!touching)check()},160)}
+  function onScroll(){
+    var x=g.scrollLeft,max=g.scrollWidth-g.clientWidth;
+    if(x<24||x>max-24){check();return} /* nearly at an end: move straight away so it never runs out */
+    settle();
+  }
+  g.addEventListener('touchstart',function(){touching=true},{passive:true});
+  ['touchend','touchcancel'].forEach(function(ev){g.addEventListener(ev,function(){touching=false;settle()},{passive:true})});
   function clone(){return orig.map(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;c.setAttribute('data-clone','');clones.push(c);return c})}
   function build(){
     if(clones.length)return;
     var before=clone(),after=clone();
     before.forEach(function(c){g.insertBefore(c,orig[0])});after.forEach(function(c){g.appendChild(c)});
+    /* the shimmer on the names must be at the same point in every copy, or the reset would show as a flicker */
+    [].forEach.call(g.children,function(n,k){var b=n.querySelector('b');if(b)b.style.animationDelay=(-1.4*(k%orig.length))+'s'});
     g.style.scrollSnapType='none';g.scrollLeft=home();requestAnimationFrame(function(){g.style.scrollSnapType=''});
     g.addEventListener('scroll',onScroll,{passive:true});
+    requestAnimationFrame(syncShimmer);
   }
   function destroy(){
     if(!clones.length)return;
-    g.removeEventListener('scroll',onScroll);clones.forEach(function(c){c.remove()});clones=[];g.scrollLeft=0;
+    g.removeEventListener('scroll',onScroll);clones.forEach(function(c){c.remove()});clones=[];g.scrollLeft=0;[].forEach.call(g.children,function(n){var b=n.querySelector('b');if(b)b.style.animationDelay=''});
   }
   function apply(){mq.matches?build():destroy()}
   apply();
   (mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply));
   addEventListener('resize',function(){if(clones.length){g.style.scrollSnapType='none';g.scrollLeft=home()+(g.scrollLeft-home())%Math.max(1,set());requestAnimationFrame(function(){g.style.scrollSnapType=''})}});
+})();
+</script>
+<script id="chat-teaser-js">
+/* A short greeting from the chat bot, shown once per page load, 3 to 5 seconds after the page opens. */
+(function(){
+  var fab=document.getElementById('vtFab');if(!fab)return;
+  var shown=false,t=document.createElement('div');
+  t.className='vt-teaser';t.hidden=true;t.setAttribute('role','status');t.setAttribute('aria-live','polite');
+  t.innerHTML='<button type="button" class="vt-teaser-msg">Hi there \uD83D\uDC4B How can we help you?</button><button type="button" class="vt-teaser-x" aria-label="Dismiss"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+  document.body.appendChild(t);
+  function chatOpen(){return fab.getAttribute('aria-expanded')==='true'||fab.classList.contains('fab-hide')}
+  function hide(){if(t.hidden)return;t.classList.add('out');setTimeout(function(){t.hidden=true;t.classList.remove('out')},230)}
+  function show(){
+    if(shown)return;
+    if(document.hidden){document.addEventListener('visibilitychange',function w(){if(!document.hidden){document.removeEventListener('visibilitychange',w);setTimeout(show,800)}});return}
+    if(chatOpen())return;
+    shown=true;t.hidden=false;setTimeout(hide,14000);
+  }
+  t.querySelector('.vt-teaser-msg').addEventListener('click',function(){hide();fab.click()});
+  t.querySelector('.vt-teaser-x').addEventListener('click',hide);
+  fab.addEventListener('click',function(){shown=true;hide()});
+  setTimeout(show,3000+Math.random()*2000);
 })();
 </script>
 </body>
